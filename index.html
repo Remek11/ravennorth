@@ -58,7 +58,7 @@ body{background-color:#07111f;background-image:linear-gradient(rgba(7,17,31,0),r
 @media(prefers-reduced-motion:reduce) { [data-rn-button-pulse="true"] { animation:none } }
 
 
-[data-rn-effect] { --rn-effect-repeat:infinite;--rn-effect-play:running }
+[data-rn-effect] { --rn-effect-repeat:infinite;--rn-effect-play:running;--rn-opacity-overall:1 }
 /* Individual transforms do not apply to ordinary inline text boxes. */
 [data-rn-effect][data-rn-effect-target="text"]:is(span,a,strong,small) { display:inline-block }
 [data-rn-effect="pulse"] { --rn-effect-name:rn-effect-pulse }
@@ -126,7 +126,7 @@ body{background-color:#07111f;background-image:linear-gradient(rgba(7,17,31,0),r
 @keyframes rn-effect-spin { from { rotate:0deg } to { rotate:360deg } }
 @keyframes rn-effect-flip { 0% { rotate:y 0deg } 50% { rotate:y 180deg } 100% { rotate:y 360deg } }
 @keyframes rn-effect-blur { 0%,100% { filter:blur(0) } 50% { filter:blur(var(--rn-effect-blur)) } }
-@keyframes rn-effect-fade { 0%,100% { opacity:1 } 50% { opacity:var(--rn-effect-opacity) } }
+@keyframes rn-effect-fade { 0%,100% { opacity:var(--rn-opacity-overall,1) } 50% { opacity:calc(var(--rn-opacity-overall,1) * var(--rn-effect-opacity)) } }
 @keyframes rn-effect-reveal { from { clip-path:inset(0 var(--rn-effect-reveal) 0 0) } to { clip-path:inset(0 0 0 0) } }
 @media(prefers-reduced-motion:reduce) { [data-rn-effect],[data-rn-effect]::after { animation:none!important } }
 
@@ -134,16 +134,39 @@ section[data-rn-id="my7v4c2q-eb7ksx"] [data-rn-element="cta"]{color:#050505!impo
 section[data-rn-id="my7v4c2q-dnmbi2"] [data-rn-element="title"]{font-family:"Rajdhani"!important;font-style:italic!important;text-decoration:none!important;text-transform:none!important;text-shadow:0px 0px 85px #16B8FF!important;-webkit-text-stroke:0.2px #07111F!important}
 section[data-rn-id="my7v4c2q-dnmbi2"] [data-rn-element="eyebrow"]{color:#05c234!important}
 section[data-rn-id="my7v4c2q-32sa30"] [data-rn-element="eyebrow"]{color:#05c234!important}
-section[data-rn-id="my7yt5n7-f90cci"] [data-rn-element="eyebrow"]{color:#05c234!important}
+section[data-rn-id="my7yt5n7-f90cci"] [data-rn-element="eyebrow"]{color:#05c234!important;font-size:13px!important;text-transform:uppercase!important}
+section[data-rn-id="my7yt5n7-f90cci"] [data-rn-element="title"]{font-size:47px!important;font-style:italic!important}
+section[data-rn-id="my7w89s3-5zxwpi"] [data-rn-element="text-my7xpo1r-0qw50i-title"]{color:#ffffff!important;font-family:"Orbitron"!important;font-size:48px!important;font-style:italic!important}
+section[data-rn-id="my7w89s3-5zxwpi"] [data-rn-element="text-my7xpo1r-0qw50i-body"]{font-family:"Orbitron"!important;font-size:49px!important;font-style:italic!important}
+section[data-rn-id="my7w89s3-5zxwpi"] [data-rn-element="text-my7xpo1r-0qw50i-price"]{font-family:"Orbitron"!important;font-size:44px!important;font-style:italic!important}
 section[data-rn-id="my7wbxc9-93h7kk"] [data-rn-element="item-0-body"]{color:#ebeaea!important;text-shadow:none!important;-webkit-text-stroke:0.9px #ffffff!important}
 section[data-rn-id="my7wbxc9-93h7kk"] [data-rn-element="item-1-cta"]{text-shadow:0px 0px 3px #095bce!important}
 section[data-rn-id="my7wbxc9-93h7kk"] [data-rn-element="eyebrow"]{color:#05c234!important}
 @media(max-width:760px){[data-rn-hide-mobile="true"]{display:none!important}}@media(min-width:761px){[data-rn-hide-desktop="true"]{display:none!important}}
 
+.rn-opacity-image{overflow:hidden}
+.rn-opacity-image > .rn-opacity-image-pixels{display:block;width:100%;height:100%;max-width:100%;object-fit:inherit;border-radius:inherit}
+.rn-opacity-image[data-rn-size-mode="fit"] > .rn-opacity-image-pixels{width:auto}
+.rn-opacity-image[data-rn-size-mode="fit"] > .rn-opacity-image-pixels,.rn-opacity-image.about-image > .rn-opacity-image-pixels,.rn-opacity-image.rn-content-image > .rn-opacity-image-pixels{height:auto;max-height:inherit}
+@media(max-width:760px){.rn-opacity-image.hero-image > .rn-opacity-image-pixels{height:auto}}
+[data-rn-opacity-overall]{opacity:calc(var(--rn-opacity-overall,1))}
+[data-rn-opacity-image] > .rn-opacity-image-pixels,[data-rn-opacity-image] > .rn-button-icon,[data-rn-opacity-image].gallery-image > img{opacity:var(--rn-opacity-image,1)}
+[data-rn-opacity-image] > .about-art-image{opacity:calc(.82 * var(--rn-opacity-image,1))!important}
+[data-rn-button-image="true"][data-rn-opacity-image]::before{opacity:calc(var(--rn-button-image-opacity,1) * var(--rn-opacity-image,1))}
+.rn-section[data-rn-opacity-border]::after{border-color:color-mix(in srgb,rgba(81,185,255,.11) var(--rn-opacity-border,100%),transparent)}
+
+
 html{background-color:#07111f;min-height:100%;scroll-padding-top:12px}
 body{width:100%;min-height:100vh;min-height:100dvh}
 main{width:100%;min-height:100vh}
 .rn-section-band{width:100%;min-width:0}
+.rn-section{padding-inline:max(24px,min(6vw,calc(var(--rn-container) * .06)))}
+.rn-section [data-rn-element]:is(span,a,strong,small):not(.rn-free-element):not([data-rn-x="0"][data-rn-y="0"]){display:inline-block}
+.rn-section [data-rn-manual-size="true"]{max-width:100%!important}
+@media (min-width:761px) and (max-width:900px){
+  .rn-section .hero-grid,.rn-section .about-grid,.rn-section .contact-grid,.rn-section .grid,.rn-section .quote-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .rn-section .nav-inner,.rn-section .nav-inner nav{flex-wrap:wrap;gap:12px}
+}
 @media(min-width:1201px){
   .rn-section-band{background-color:color-mix(in srgb,var(--section-bg) 78%,transparent);background-image:var(--section-bg-image,none);background-size:cover;background-position:center}
   .rn-section-band > .rn-section{background-color:transparent;background-image:none;backdrop-filter:none}
@@ -176,9 +199,9 @@ main{width:100%;min-height:100vh}
 <main>
 <div class="rn-section-band" style="--section-bg:#0A1729;--section-bg-image:none;"><section id="navbar-0" data-rn-id="my7v4c2q-eb7ksx" data-rn-type="navbar" data-rn-animation="none" class="rn-section rn-navbar" style="--section-bg:#0A1729;--section-bg-image:none;--section-accent:#68D0AC;--section-color:#F4F8FF;--section-y:22px;--section-radius:14px;--section-glow:18px;--cols:3;--section-font:'Inter';--section-size:42px;--section-weight:700;--section-line:1.12;--section-align:left;"><div class="nav-inner"><strong class="brand" data-rn-element="title" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" data-rn-link="#navbar-0" onclick="if(!document.documentElement.hasAttribute('data-rn-editor'))window.location.href=&quot;#navbar-0&quot;" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">RAVEN NORTH</strong><nav><a href="#home" data-rn-element="nav-link-0" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Start</a><a href="#features" data-rn-element="nav-link-1" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Oferta</a><a href="#about" data-rn-element="nav-link-2" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">O mnie</a></nav><a class="button button-small" href="#features" data-rn-element="cta" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" data-rn-link="#features" onclick="if(!document.documentElement.hasAttribute('data-rn-editor'))window.location.href=&quot;#features&quot;" data-rn-effect="zoom" data-rn-trigger="hover" data-rn-effect-target="surface" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;--rn-effect-duration:1.8s;--rn-effect-strength:12px;--rn-effect-scale:1.06;--rn-effect-brightness:1.15;--rn-effect-flash:1.4;--rn-effect-angle:12deg;--rn-effect-blur:2.4px;--rn-effect-opacity:0.7272727272727273;--rn-effect-reveal:30%;--rn-effect-color:#16B8FF;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:normal">Kontakt</a></div></section></div>
 <div class="rn-section-band" style="--section-bg:#0A1729;--section-bg-image:none;"><section id="home" data-rn-id="my7v4c2q-dnmbi2" data-rn-type="hero" data-rn-animation="fade-up" class="rn-section rn-hero rn-layout-banner" style="--section-bg:#0A1729;--section-bg-image:none;--section-accent:#68D0AC;--section-color:#F4F8FF;--section-y:42px;--section-radius:24px;--section-glow:28px;--cols:2;--section-font:'Inter';--section-size:66px;--section-weight:700;--section-line:1.12;--section-align:left;"><div class="hero-grid"><div class="hero-copy"><span class="eyebrow" data-rn-element="eyebrow" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Zarezerwuj swoją strone</span><h1 data-rn-element="title" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" data-rn-effect="zoom" data-rn-trigger="always" data-rn-effect-target="text" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;--rn-effect-duration:3s;--rn-effect-strength:5px;--rn-effect-scale:1.025;--rn-effect-brightness:1.0625;--rn-effect-flash:1.1666666666666667;--rn-effect-angle:5deg;--rn-effect-blur:1px;--rn-effect-opacity:0.8863636363636364;--rn-effect-reveal:12.5%;--rn-effect-color:#16B8FF;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:normal">Zamów swoją stronę już dziś</h1><p data-rn-element="body" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Opowiedz o szczegółach, a ja zajmę się resztą.</p><a class="button" href="#contact" data-rn-element="cta" data-rn-hidden="true" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Zobacz więcej <span>↗</span></a><div class="hero-meta"><span data-rn-element="hero-meta-0" data-rn-hidden="true" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">✦ Strategic design</span><span data-rn-element="hero-meta-1" data-rn-hidden="true" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">✦ Intelligent technology</span></div></div><div class="hero-visual"><div class="hero-ring ring-one" data-rn-element="hero-ring-0" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;"></div><div class="hero-ring ring-two" data-rn-element="hero-ring-1" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;"></div><div class="hero-core" data-rn-element="hero-logo" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">RN<span data-rn-element="hero-logo-sub" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">STUDIO</span></div><div class="floating-tag tag-one" data-rn-element="hero-tag-0" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">AI / DESIGN</div><div class="floating-tag tag-two" data-rn-element="hero-tag-1" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">FUTURE 2026</div></div></div></section></div>
-<div class="rn-section-band" style="--section-bg:transparent;--section-bg-image:none;"><section id="blank-2" data-rn-id="my7w89s3-5zxwpi" data-rn-type="blank" data-rn-animation="none" class="rn-section rn-blank" style="--section-bg:transparent;--section-bg-image:none;--section-accent:#16B8FF;--section-color:#F4F8FF;--section-y:160px;--section-radius:0px;--section-glow:0px;--cols:1;--section-font:'Inter';--section-size:42px;--section-weight:700;--section-line:1.12;--section-align:left;min-height:334px;"><div class="rn-free-element rn-free-divider" data-rn-element="canvas-my7xnput-f14y4c" data-rn-size-mode="fixed" data-rn-layer="20" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" data-rn-abs-x="4" data-rn-abs-y="55" style="left:4px;top:55px;width:1193px;height:1px;transform:translate(0px,0px);color:#F4F8FF;background:#16B8FF;font-size:16px;z-index:20;border-radius:2px" role="separator"></div><a class="rn-free-link" href="#contact" aria-label="Karta cennika"><article class="rn-free-element rn-free-price-card" data-rn-element="canvas-my7xpo1r-0qw50i" data-rn-size-mode="fixed" data-rn-layer="21" data-rn-hidden="false" data-rn-effect="gradient" data-rn-trigger="always" data-rn-effect-target="surface" data-rn-x="0" data-rn-y="0" data-rn-abs-x="1" data-rn-abs-y="13" style="left:1px;top:13px;width:1230px;height:297px;transform:translate(0px,0px);color:#F4F8FF;background:#0b1c29;font-size:16px;z-index:21;--rn-effect-duration:10s;--rn-effect-strength:0px;--rn-effect-scale:1;--rn-effect-brightness:1;--rn-effect-flash:1;--rn-effect-angle:0deg;--rn-effect-blur:0px;--rn-effect-opacity:1;--rn-effect-reveal:0%;--rn-effect-color:#000000;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:normal;border-radius:12px;padding:18px"><h3 data-rn-element="text-my7xpo1r-0qw50i-title" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Konkurencyjne ceny usług</h3><strong class="rn-card-price" data-rn-element="text-my7xpo1r-0qw50i-price" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;"></strong><p data-rn-element="text-my7xpo1r-0qw50i-body" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Indywidualna wycena</p></article></a></section></div>
-<div class="rn-section-band" style="--section-bg:#0A1729;--section-bg-image:none;"><section id="about" data-rn-id="my7yt5n7-f90cci" data-rn-type="about" data-rn-animation="slide-left" class="rn-section rn-about" style="--section-bg:#0A1729;--section-bg-image:none;--section-accent:#16B8FF;--section-color:#F4F8FF;--section-y:80px;--section-radius:20px;--section-glow:14px;--cols:2;--section-font:'Inter';--section-size:42px;--section-weight:700;--section-line:1.12;--section-align:left;"><div class="about-grid"><div class="about-art rn-about-has-image" data-rn-element="about-art" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;"><img class="about-image" src="assets/image_65d3b05c.jpg" alt="Design zorientowany na przyszłość" data-rn-element="about-image" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;"><span data-rn-element="about-caption" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">RN / 2026</span></div><div><span class="eyebrow" data-rn-element="eyebrow" data-rn-hidden="false" data-rn-x="225" data-rn-y="98" style="transform:translate(225px,98px);width:119px!important;height:1px!important;max-width:none;box-sizing:border-box;display:inline-block;--rn-button-ink:#F4F8FF;;">KIM JESTEM</span><h2 data-rn-element="title" data-rn-hidden="false" data-rn-x="0" data-rn-y="-50" style="transform:translate(0px,-50px);--rn-button-ink:#F4F8FF;;">Design zorientowany na przyszłość</h2><p data-rn-element="body" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Jestem Remek, twórca RavenNorth. Zamieniam wizje w szybkie, dopracowane strony i aplikacje webowe — łącząc wyrazisty design z nowoczesną technologią, która pracuje na sukces Twojego projektu.</p><a class="button" href="#contact" data-rn-element="cta" data-rn-hidden="true" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Poznaj nas ↗</a></div></div></section></div>
-<div class="rn-section-band" style="--section-bg:#0D1C31;--section-bg-image:none;"><section id="features" data-rn-id="my7wbxc9-93h7kk" data-rn-type="features" data-rn-animation="none" class="rn-section rn-features" style="--section-bg:#0D1C31;--section-bg-image:none;--section-accent:#16B8FF;--section-color:#F4F8FF;--section-y:64px;--section-radius:20px;--section-glow:14px;--cols:2;--section-font:'Inter';--section-size:42px;--section-weight:700;--section-line:1.12;--section-align:left;"><div class="section-heading"><span class="eyebrow" data-rn-element="eyebrow" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">KONTAKT</span><h2 data-rn-element="title" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Porozmawiajmy o Twoim projekcie</h2><p data-rn-element="body" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Napisz do mnie bezpośrednio lub skontaktuj się ze mną przez Useme.</p></div><div class="grid cards"><article class="card" data-rn-element="item-0" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;"><div class="gallery-image" data-rn-element="item-0-image" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" data-rn-effect="bounce" data-rn-trigger="always" data-rn-effect-target="image" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;--rn-effect-duration:8.5s;--rn-effect-strength:4px;--rn-effect-scale:1.02;--rn-effect-brightness:1.05;--rn-effect-flash:1.1333333333333333;--rn-effect-angle:4deg;--rn-effect-blur:0.8px;--rn-effect-opacity:0.9090909090909091;--rn-effect-reveal:10%;--rn-effect-color:#16B8FF;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:normal"><img src="assets/image_1585e4dd.png" alt="Porozmawiajmy o Twoim projekcie — E-mail"></div><h3 data-rn-element="item-0-title" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">E-mail</h3><p data-rn-element="item-0-body" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">klosek.remek@gmail.com</p><a class="text-link" href="mailto:klosek.remek@gmail.com" data-rn-element="item-0-cta" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" data-rn-link="mailto:klosek.remek@gmail.com" onclick="if(!document.documentElement.hasAttribute('data-rn-editor'))window.location.href=&quot;mailto:klosek.remek@gmail.com&quot;" data-rn-effect="gradient" data-rn-trigger="always" data-rn-effect-target="text" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;--rn-effect-duration:1.8s;--rn-effect-strength:12px;--rn-effect-scale:1.06;--rn-effect-brightness:1.15;--rn-effect-flash:1.4;--rn-effect-angle:12deg;--rn-effect-blur:2.4px;--rn-effect-opacity:0.7272727272727273;--rn-effect-reveal:30%;--rn-effect-color:#16B8FF;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:normal">Napisz do mnie ↗</a></article><article class="card" data-rn-element="item-1" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;"><div class="gallery-image" data-rn-element="item-1-image" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" data-rn-effect="bounce" data-rn-trigger="always" data-rn-effect-target="image" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;--rn-effect-duration:8.5s;--rn-effect-strength:5px;--rn-effect-scale:1.025;--rn-effect-brightness:1.0625;--rn-effect-flash:1.1666666666666667;--rn-effect-angle:5deg;--rn-effect-blur:1px;--rn-effect-opacity:0.8863636363636364;--rn-effect-reveal:12.5%;--rn-effect-color:#16B8FF;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:normal"><img src="assets/image_926a68a4.png" alt="Porozmawiajmy o Twoim projekcie — Useme"></div><h3 data-rn-element="item-1-title" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Useme</h3><p data-rn-element="item-1-body" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Zobacz mój profil i skontaktuj się w sprawie współpracy.</p><a class="text-link" href="https://useme.com/pl/roles/contractor/reemeek,744881/" data-rn-element="item-1-cta" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" data-rn-link="https://useme.com/pl/roles/contractor/reemeek,744881/" onclick="if(!document.documentElement.hasAttribute('data-rn-editor'))window.location.href=&quot;https://useme.com/pl/roles/contractor/reemeek,744881/&quot;" data-rn-effect="gradient" data-rn-trigger="always" data-rn-effect-target="text" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;--rn-effect-duration:1.8s;--rn-effect-strength:12px;--rn-effect-scale:1.06;--rn-effect-brightness:1.15;--rn-effect-flash:1.4;--rn-effect-angle:12deg;--rn-effect-blur:2.4px;--rn-effect-opacity:0.7272727272727273;--rn-effect-reveal:30%;--rn-effect-color:#16B8FF;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:normal">Przejdź do profilu ↗</a></article></div></section></div>
+<div class="rn-section-band" style="--section-bg:#0A1729;--section-bg-image:none;"><section id="about" data-rn-id="my7yt5n7-f90cci" data-rn-type="about" data-rn-animation="slide-left" class="rn-section rn-about" style="--section-bg:#0A1729;--section-bg-image:none;--section-accent:#16B8FF;--section-color:#F4F8FF;--section-y:80px;--section-radius:20px;--section-glow:14px;--cols:2;--section-font:'Inter';--section-size:42px;--section-weight:700;--section-line:1.12;--section-align:left;"><div class="about-grid"><div class="about-art rn-about-has-image" data-rn-element="about-art" data-rn-hidden="false" data-rn-x="-28" data-rn-y="0" style="transform:translate(-28px,0px);--rn-button-ink:#F4F8FF;;"><img class="about-image" data-rn-element="about-image" data-rn-manual-size="true" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);width:486px!important;height:299px!important;max-width:none;box-sizing:border-box;display:inline-block;--rn-button-ink:#F4F8FF;;" src="assets/image_65d3b05c.jpg" alt="Design zorientowany na przyszłość"><span data-rn-element="about-caption" data-rn-hidden="false" data-rn-x="0" data-rn-y="-12" style="transform:translate(0px,-12px);--rn-button-ink:#F4F8FF;;">RN / 2026</span></div><div><span class="eyebrow" data-rn-element="eyebrow" data-rn-manual-size="true" data-rn-hidden="false" data-rn-x="144" data-rn-y="179" style="transform:translate(144px,179px);width:148px!important;height:31px!important;max-width:none;box-sizing:border-box;display:inline-block;--rn-button-ink:#F4F8FF;;">KIM JESTEM</span><h2 data-rn-element="title" data-rn-manual-size="true" data-rn-hidden="false" data-rn-x="-5" data-rn-y="-97" style="transform:translate(-5px,-97px);width:459px!important;height:155px!important;max-width:none;box-sizing:border-box;display:inline-block;--rn-button-ink:#F4F8FF;;">Design zorientowany na przyszłość</h2><p data-rn-element="body" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Jestem Remek, twórca RavenNorth. Zamieniam wizje w szybkie, dopracowane strony i aplikacje webowe — łącząc wyrazisty design z nowoczesną technologią, która pracuje na sukces Twojego projektu.</p><a class="button" href="#contact" data-rn-element="cta" data-rn-hidden="true" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Poznaj nas ↗</a></div></div></section></div>
+<div class="rn-section-band" style="--section-bg:transparent;--section-bg-image:none;"><section id="blank-3" data-rn-id="my7w89s3-5zxwpi" data-rn-type="blank" data-rn-animation="none" class="rn-section rn-blank" style="--section-bg:transparent;--section-bg-image:none;--section-accent:#16B8FF;--section-color:#F4F8FF;--section-y:160px;--section-radius:0px;--section-glow:0px;--cols:1;--section-font:'Inter';--section-size:42px;--section-weight:700;--section-line:1.12;--section-align:left;min-height:391px;"><a class="rn-free-link" href="#contact" aria-label="Karta cennika"><article class="rn-free-element rn-free-price-card" data-rn-element="canvas-my7xpo1r-0qw50i" data-rn-opacity-background="28" data-rn-size-mode="fixed" data-rn-layer="10" data-rn-hidden="false" data-rn-effect="gradient" data-rn-trigger="always" data-rn-effect-target="surface" data-rn-x="0" data-rn-y="0" data-rn-abs-x="13" data-rn-abs-y="23" style="left:13px;top:23px;width:1230px;height:344px;transform:translate(0px,0px);color:#F4F8FF;background:#112941;font-size:16px;z-index:10;--rn-effect-duration:4.9s;--rn-effect-strength:0px;--rn-effect-scale:1;--rn-effect-brightness:1;--rn-effect-flash:1;--rn-effect-angle:0deg;--rn-effect-blur:0px;--rn-effect-opacity:1;--rn-effect-reveal:0%;--rn-effect-color:#000000;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:alternate;--rn-effect-repeat:infinite;border-radius:12px;padding:18px"><h3 data-rn-element="text-my7xpo1r-0qw50i-title" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Konkurencyjne ceny usług</h3><strong class="rn-card-price" data-rn-element="text-my7xpo1r-0qw50i-price" data-rn-hidden="false" data-rn-x="0" data-rn-y="78" data-rn-effect="shine" data-rn-trigger="hover" data-rn-effect-target="text" style="transform:translate(0px,78px);--rn-button-ink:#F4F8FF;;--rn-effect-duration:1.8s;--rn-effect-strength:12px;--rn-effect-scale:1.06;--rn-effect-brightness:1.15;--rn-effect-flash:1.4;--rn-effect-angle:12deg;--rn-effect-blur:2.4px;--rn-effect-opacity:0.7272727272727273;--rn-effect-reveal:30%;--rn-effect-color:#16B8FF;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:normal">Szybka dostawa</strong><p data-rn-element="text-my7xpo1r-0qw50i-body" data-rn-hidden="false" data-rn-x="0" data-rn-y="-83" data-rn-effect="shine" data-rn-trigger="hover" data-rn-effect-target="text" style="transform:translate(0px,-83px);--rn-button-ink:#F4F8FF;;--rn-effect-duration:1.8s;--rn-effect-strength:12px;--rn-effect-scale:1.06;--rn-effect-brightness:1.15;--rn-effect-flash:1.4;--rn-effect-angle:12deg;--rn-effect-blur:2.4px;--rn-effect-opacity:0.7272727272727273;--rn-effect-reveal:30%;--rn-effect-color:#16B8FF;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:normal">Indywidualna wycena</p></article></a></section></div>
+<div class="rn-section-band" style="--section-bg:#0D1C31;--section-bg-image:none;"><section id="features" data-rn-id="my7wbxc9-93h7kk" data-rn-type="features" data-rn-animation="none" class="rn-section rn-features" style="--section-bg:#0D1C31;--section-bg-image:none;--section-accent:#16B8FF;--section-color:#F4F8FF;--section-y:64px;--section-radius:20px;--section-glow:14px;--cols:2;--section-font:'Inter';--section-size:42px;--section-weight:700;--section-line:1.12;--section-align:left;"><div class="section-heading"><span class="eyebrow" data-rn-element="eyebrow" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">KONTAKT</span><h2 data-rn-element="title" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Porozmawiajmy o Twoim projekcie</h2><p data-rn-element="body" data-rn-hidden="false" data-rn-x="89" data-rn-y="0" style="transform:translate(89px,0px);--rn-button-ink:#F4F8FF;;">Napisz do mnie bezpośrednio lub skontaktuj się ze mną przez Useme.</p></div><div class="grid cards"><article class="card" data-rn-element="item-0" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;"><div class="gallery-image" data-rn-element="item-0-image" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" data-rn-effect="bounce" data-rn-trigger="always" data-rn-effect-target="image" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;--rn-effect-duration:8.5s;--rn-effect-strength:4px;--rn-effect-scale:1.02;--rn-effect-brightness:1.05;--rn-effect-flash:1.1333333333333333;--rn-effect-angle:4deg;--rn-effect-blur:0.8px;--rn-effect-opacity:0.9090909090909091;--rn-effect-reveal:10%;--rn-effect-color:#16B8FF;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:normal"><img src="assets/image_1585e4dd.png" alt="Porozmawiajmy o Twoim projekcie — E-mail"></div><h3 data-rn-element="item-0-title" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">E-mail</h3><p data-rn-element="item-0-body" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">klosek.remek@gmail.com</p><a class="text-link" href="mailto:klosek.remek@gmail.com" data-rn-element="item-0-cta" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" data-rn-link="mailto:klosek.remek@gmail.com" onclick="if(!document.documentElement.hasAttribute('data-rn-editor'))window.location.href=&quot;mailto:klosek.remek@gmail.com&quot;" data-rn-effect="gradient" data-rn-trigger="always" data-rn-effect-target="text" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;--rn-effect-duration:1.8s;--rn-effect-strength:12px;--rn-effect-scale:1.06;--rn-effect-brightness:1.15;--rn-effect-flash:1.4;--rn-effect-angle:12deg;--rn-effect-blur:2.4px;--rn-effect-opacity:0.7272727272727273;--rn-effect-reveal:30%;--rn-effect-color:#16B8FF;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:normal">Napisz do mnie ↗</a></article><article class="card" data-rn-element="item-1" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;"><div class="gallery-image" data-rn-element="item-1-image" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" data-rn-effect="bounce" data-rn-trigger="always" data-rn-effect-target="image" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;--rn-effect-duration:8.5s;--rn-effect-strength:5px;--rn-effect-scale:1.025;--rn-effect-brightness:1.0625;--rn-effect-flash:1.1666666666666667;--rn-effect-angle:5deg;--rn-effect-blur:1px;--rn-effect-opacity:0.8863636363636364;--rn-effect-reveal:12.5%;--rn-effect-color:#16B8FF;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:normal"><img src="assets/image_926a68a4.png" alt="Porozmawiajmy o Twoim projekcie — Useme"></div><h3 data-rn-element="item-1-title" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Useme</h3><p data-rn-element="item-1-body" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;">Zobacz mój profil i skontaktuj się w sprawie współpracy.</p><a class="text-link" href="https://useme.com/pl/roles/contractor/reemeek,744881/" data-rn-element="item-1-cta" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" data-rn-link="https://useme.com/pl/roles/contractor/reemeek,744881/" onclick="if(!document.documentElement.hasAttribute('data-rn-editor'))window.location.href=&quot;https://useme.com/pl/roles/contractor/reemeek,744881/&quot;" data-rn-effect="gradient" data-rn-trigger="always" data-rn-effect-target="text" style="transform:translate(0px,0px);--rn-button-ink:#F4F8FF;;--rn-effect-duration:1.8s;--rn-effect-strength:12px;--rn-effect-scale:1.06;--rn-effect-brightness:1.15;--rn-effect-flash:1.4;--rn-effect-angle:12deg;--rn-effect-blur:2.4px;--rn-effect-opacity:0.7272727272727273;--rn-effect-reveal:30%;--rn-effect-color:#16B8FF;--rn-effect-delay:0s;--rn-effect-timing:ease-in-out;--rn-effect-direction:normal">Przejdź do profilu ↗</a></article></div></section></div>
 <div class="rn-section-band" style="--section-bg:#060E19;--section-bg-image:none;"><section id="footer-5" data-rn-id="my7v4c2q-ly7mek" data-rn-type="footer" data-rn-animation="none" class="rn-section rn-footer" style="--section-bg:#060E19;--section-bg-image:none;--section-accent:#68D0AC;--section-color:#9BAFC7;--section-y:34px;--section-radius:12px;--section-glow:0px;--cols:3;--section-font:'Inter';--section-size:42px;--section-weight:700;--section-line:1.12;--section-align:left;"><div class="footer-inner"><strong class="brand" data-rn-element="title" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#9BAFC7;;">RAVEN NORTH</strong><p data-rn-element="body" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#9BAFC7;;">Projektuje jutro. Już dziś.</p><small data-rn-element="cta" data-rn-hidden="false" data-rn-x="0" data-rn-y="0" style="transform:translate(0px,0px);--rn-button-ink:#9BAFC7;;">© 2026 RavenNorth</small></div></section></div>
 </main>
 <script data-rn-animation-runtime="">(function attachAnimationClicks(doc, root) {
@@ -226,6 +249,253 @@ main{width:100%;min-height:100vh}
 		observer?.disconnect();
 		observed.forEach((element) => element.classList.remove("rn-effect-visible"));
 		for (const element of running) stop(element);
+	};
+})(document);</script>
+<script data-rn-responsive-runtime="">(function attachResponsiveLayout(doc) {
+	const view = doc.defaultView;
+	if (!view) return () => {};
+	const win = view;
+	const selector = "[data-rn-element=\"eyebrow\"],[data-rn-element=\"title\"],[data-rn-element=\"body\"],[data-rn-element=\"cta\"]";
+	const properties = [
+		"transform",
+		"width",
+		"height",
+		"max-width",
+		"display"
+	];
+	const repairs = new Map();
+	let disposed = false;
+	let frame = 0;
+	let pointerDown = false;
+	let pending = false;
+	function restore() {
+		for (const [el, original] of repairs) {
+			el.dataset.rnX = original.x;
+			el.dataset.rnY = original.y;
+			for (const { name, value, priority } of original.styles) {
+				if (value) el.style.setProperty(name, value, priority);
+				else el.style.removeProperty(name);
+			}
+			delete el.dataset.rnLayoutFallback;
+		}
+		repairs.clear();
+	}
+	function repair() {
+		restore();
+		const groups = new Set();
+		doc.querySelectorAll(".rn-section h1[data-rn-element=\"title\"],.rn-section h2[data-rn-element=\"title\"]").forEach((heading) => {
+			if (heading.parentElement) groups.add(heading.parentElement);
+		});
+		for (const group of groups) {
+			const section = group.closest(".rn-section");
+			if (!section || !section.clientWidth || !section.clientHeight || group.closest(".rn-free-element")) continue;
+			const nodes = Array.from(group.children).filter((node) => node.matches(selector) && node.offsetWidth > 0 && node.offsetHeight > 0);
+			if (nodes.length < 2) continue;
+			const edited = nodes.filter((el) => Number(el.dataset.rnX) || Number(el.dataset.rnY) || el.style.width || el.style.height);
+			if (!edited.length) continue;
+			// Use unanimated layout boxes so hover, pulse, etc. never trigger an unwanted reset.
+			const bounds = nodes.map((el) => {
+				let x = 0, y = 0;
+				let parent = el;
+				while (parent && parent !== section) {
+					x += parent.offsetLeft;
+					y += parent.offsetTop;
+					parent = parent.offsetParent;
+				}
+				if (parent !== section) return null;
+				if (win.getComputedStyle(el).display !== "inline") {
+					x += Number(el.dataset.rnX) || 0;
+					y += Number(el.dataset.rnY) || 0;
+				}
+				return {
+					el,
+					x,
+					y,
+					right: x + el.offsetWidth,
+					bottom: y + el.offsetHeight
+				};
+			}).filter((rect) => rect !== null);
+			const invalid = bounds.some((a, i) => edited.includes(a.el) && (a.x < -2 || a.y < -2 || a.right > section.clientWidth + 2 || a.bottom > section.clientHeight + 2 || bounds.some((b, j) => i !== j && Math.min(a.right, b.right) - Math.max(a.x, b.x) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y) > 2)));
+			if (!invalid) continue;
+			for (const el of edited) {
+				repairs.set(el, {
+					x: el.dataset.rnX ?? "0",
+					y: el.dataset.rnY ?? "0",
+					styles: properties.map((name) => ({
+						name,
+						value: el.style.getPropertyValue(name),
+						priority: el.style.getPropertyPriority(name)
+					}))
+				});
+				el.dataset.rnX = "0";
+				el.dataset.rnY = "0";
+				el.dataset.rnLayoutFallback = "true";
+				el.style.transform = "translate(0px,0px)";
+				el.style.removeProperty("width");
+				el.style.removeProperty("height");
+				el.style.removeProperty("max-width");
+				el.style.removeProperty("display");
+			}
+		}
+	}
+	function schedule() {
+		if (disposed) return;
+		if (pointerDown) {
+			pending = true;
+			return;
+		}
+		win.cancelAnimationFrame(frame);
+		frame = win.requestAnimationFrame(() => {
+			if (!disposed && !pointerDown) repair();
+			else pending = true;
+		});
+	}
+	const start = () => {
+		pointerDown = true;
+	};
+	const end = () => {
+		pointerDown = false;
+		if (pending) {
+			pending = false;
+			schedule();
+		}
+	};
+	win.addEventListener("resize", schedule);
+	win.addEventListener("load", schedule);
+	doc.addEventListener("pointerdown", start, true);
+	win.addEventListener("pointerup", end, true);
+	win.addEventListener("pointercancel", end, true);
+	win.addEventListener("blur", end);
+	doc.fonts?.ready.then(schedule, schedule);
+	schedule();
+	return () => {
+		disposed = true;
+		win.cancelAnimationFrame(frame);
+		win.removeEventListener("resize", schedule);
+		win.removeEventListener("load", schedule);
+		doc.removeEventListener("pointerdown", start, true);
+		win.removeEventListener("pointerup", end, true);
+		win.removeEventListener("pointercancel", end, true);
+		win.removeEventListener("blur", end);
+		restore();
+	};
+})(document);</script>
+<script data-rn-opacity-runtime="">(function attachElementOpacity(doc) {
+	const win = doc.defaultView;
+	if (!win) return () => {};
+	const selector = "[data-rn-opacity-overall],[data-rn-opacity-text],[data-rn-opacity-background],[data-rn-opacity-border],[data-rn-opacity-image]";
+	const restore = [];
+	const clear = () => {
+		while (restore.length) restore.pop()();
+	};
+	const set = (el, prop, value, priority = "important") => {
+		const old = el.style.getPropertyValue(prop), previous = el.style.getPropertyPriority(prop);
+		restore.push(() => old ? el.style.setProperty(prop, old, previous) : el.style.removeProperty(prop));
+		el.style.setProperty(prop, value, priority);
+	};
+	const mix = (color, percent) => "color-mix(in srgb," + color + " " + percent + "%,transparent)";
+	// CSSOM serializes authored colors to rgb(), rgba(), color(), etc; only touch gradient stops, never URLs.
+	const colors = /(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^()]*\)|#[\da-f]{3,8}\b|\btransparent\b/gi;
+	const fade = (value, n) => value.replace(colors, (color) => mix(color, n));
+	const layers = (value) => {
+		const result = [];
+		let depth = 0, quote = "", start = 0;
+		for (let i = 0; i < value.length; i++) {
+			const c = value[i];
+			if (c === "\\") {
+				i++;
+				continue;
+			}
+			if (quote) {
+				if (c === quote) quote = "";
+				continue;
+			}
+			if (c === "\"" || c === "'") {
+				quote = c;
+				continue;
+			}
+			if (c === "(") depth++;
+			if (c === ")") depth--;
+			if (c === "," && depth === 0) {
+				result.push(value.slice(start, i).trim());
+				start = i + 1;
+			}
+		}
+		result.push(value.slice(start).trim());
+		return result;
+	};
+	const imagePaint = (value, gradient, image) => layers(value).map((layer) => {
+		if (/^(?:repeating-)?(?:linear|radial|conic)-gradient\(/i.test(layer)) return gradient === 100 ? layer : fade(layer, gradient);
+		if (image === 100 || layer === "none") return layer;
+		if (image === 0) return "none";
+		return "-webkit-cross-fade(" + layer + ",url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271%27 height=%271%27/%3E\")," + (100 - image) + "%)";
+	}).join(",");
+	const render = () => {
+		clear();
+		const nodes = Array.from(doc.querySelectorAll(selector));
+		const snapshots = nodes.map((el) => {
+			const paint = win.getComputedStyle(el);
+			const data = (key) => {
+				const val = el.getAttribute("data-rn-opacity-" + key);
+				return val === null || !Number.isFinite(Number(val)) ? 100 : Math.max(0, Math.min(100, Number(val)));
+			};
+			return {
+				el,
+				data,
+				color: paint.color,
+				fill: paint.getPropertyValue("-webkit-text-fill-color"),
+				stroke: paint.getPropertyValue("-webkit-text-stroke-color"),
+				textShadow: paint.textShadow,
+				decoration: paint.textDecorationColor,
+				background: paint.backgroundColor,
+				image: paint.backgroundImage,
+				clip: paint.backgroundClip,
+				borders: [
+					"top",
+					"right",
+					"bottom",
+					"left"
+				].map((side) => paint.getPropertyValue("border-" + side + "-color"))
+			};
+		});
+		for (const { el, data, color, fill, stroke, textShadow, decoration, background, image, clip, borders } of snapshots) {
+			const overall = data("overall"), text = data("text"), bg = data("background"), border = data("border"), graphic = data("image");
+			if (overall < 100) {
+				set(el, "--rn-opacity-overall", String(overall / 100));
+				// Normal inline opacity lets CSS fade keyframes multiply the chosen base value.
+				set(el, "opacity", String(overall / 100), "");
+			}
+			if (text < 100) {
+				set(el, "color", mix(color, text));
+				if (fill && fill !== color) set(el, "-webkit-text-fill-color", mix(fill, text));
+				if (stroke && stroke !== color) set(el, "-webkit-text-stroke-color", mix(stroke, text));
+				if (decoration && decoration !== color) set(el, "text-decoration-color", mix(decoration, text));
+				if (textShadow !== "none") set(el, "text-shadow", fade(textShadow, text));
+			}
+			if (bg < 100) set(el, "background-color", mix(background, bg));
+			const gradientOpacity = clip.includes("text") ? text : bg;
+			if (image !== "none" && (gradientOpacity < 100 || graphic < 100)) set(el, "background-image", imagePaint(image, gradientOpacity, graphic));
+			if (border < 100) {
+				set(el, "--rn-opacity-border", border + "%");
+				[
+					"top",
+					"right",
+					"bottom",
+					"left"
+				].forEach((side, i) => set(el, "border-" + side + "-color", mix(borders[i], border)));
+			}
+			if (graphic < 100) {
+				set(el, "--rn-opacity-image", String(graphic / 100));
+				// For an image in a custom HTML element without a generated wrapper.
+				if (el.tagName === "IMG") set(el, "opacity", String(overall / 100 * (graphic / 100)), "");
+			}
+		}
+	};
+	render();
+	win.addEventListener("resize", render);
+	return () => {
+		win.removeEventListener("resize", render);
+		clear();
 	};
 })(document);</script>
 
