@@ -149,6 +149,12 @@ section[data-rn-id="my7wbxc9-93h7kk"] [data-rn-element="eyebrow"]{color:#05c234!
 html{background-color:#07111f;min-height:100%;scroll-padding-top:12px}
 body{width:100%;min-height:100vh;min-height:100dvh}
 main{width:100%;min-height:100vh}
+/* Allow the design container to grow on wide screens while keeping full-bleed bands. */
+@media(min-width:1201px){
+  .rn-section-band > .rn-section{max-width:min(94vw,calc(var(--rn-container) * 1.6));width:100%}
+  .rn-section .hero-grid,.rn-section .about-grid,.rn-section .contact-grid,.rn-section .grid,.rn-section .nav-inner,.rn-section .footer-inner{max-width:100%}
+}
+
 .rn-section-band{width:100%;min-width:0}
 .rn-section{padding-inline:max(24px,min(6vw,calc(var(--rn-container) * .06)))}
 .rn-section [data-rn-element]:is(span,a,strong,small):not(.rn-free-element):not([data-rn-x="0"][data-rn-y="0"]){display:inline-block}
