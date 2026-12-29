@@ -123,7 +123,9 @@ section[data-rn-id="my7v4c2q-dnmbi2"] [data-rn-element="title"]{font-family:"Raj
 section[data-rn-id="my7v4c2q-dnmbi2"] [data-rn-element="eyebrow"]{color:#05c234!important}
 section[data-rn-id="my7v4c2q-32sa30"] [data-rn-element="eyebrow"]{color:#05c234!important}
 section[data-rn-id="my7yt5n7-f90cci"] [data-rn-element="eyebrow"]{color:#05c234!important;font-size:13px!important;text-transform:uppercase!important}
+@media(max-width:900px){section[data-rn-id="my7yt5n7-f90cci"] [data-rn-element="eyebrow"]{font-size:clamp(13px,1.4444444444444444vw,13px)!important}}
 section[data-rn-id="my7yt5n7-f90cci"] [data-rn-element="title"]{font-size:47px!important;font-style:italic!important}
+@media(max-width:900px){section[data-rn-id="my7yt5n7-f90cci"] [data-rn-element="title"]{font-size:clamp(16px,5.222222222222222vw,47px)!important}}
 section[data-rn-id="my7w89s3-5zxwpi"] [data-rn-element="text-my7xpo1r-0qw50i-title"]{color:#ffffff!important;font-family:"Orbitron"!important;font-size:48px!important;font-style:italic!important}
 section[data-rn-id="my7w89s3-5zxwpi"] [data-rn-element="text-my7xpo1r-0qw50i-body"]{font-family:"Orbitron"!important;font-size:49px!important;font-style:italic!important}
 section[data-rn-id="my7w89s3-5zxwpi"] [data-rn-element="text-my7xpo1r-0qw50i-price"]{font-family:"Orbitron"!important;font-size:44px!important;font-style:italic!important}
@@ -165,7 +167,18 @@ main{width:100%;min-height:100vh}
 .rn-section .about-art:is(.rn-about-has-image,:has(> .about-image)) > span{position:relative;inset:auto;text-align:center;padding:0 0 4px;z-index:1}
 .rn-section .about-art:is(.rn-about-has-image,:has(> .about-image)) > .about-image{z-index:1}
 .rn-section .hero-grid > *, .rn-section .about-grid > *, .rn-section .contact-grid > *, .rn-section .grid > *{min-width:0}
-.rn-section h1,.rn-section h2,.rn-section h3,.rn-section p,.rn-section .text-link{overflow-wrap:anywhere}
+.rn-section h1,.rn-section h2,.rn-section h3,.rn-section p,.rn-section .text-link{overflow-wrap:break-word;word-break:normal}
+.rn-section .hero-copy,.rn-section .about-grid > div,.rn-section .contact-grid > div{min-width:0;max-width:100%}
+.rn-section img,.rn-section video,.rn-section svg{max-inline-size:100%}
+.rn-section .nav-inner > *,.rn-section .footer-inner > *{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.rn-section .nav-inner nav{min-width:0;flex-wrap:wrap}
+.rn-section [data-rn-layout-fallback="true"]:is(h1,h2,h3,p){height:auto!important;max-width:100%!important}
+@media(prefers-reduced-motion:reduce){.rn-section[data-rn-animation]{animation:none!important;transform:none!important}html{scroll-behavior:auto}}
+@media(max-width:900px){
+  .rn-section .hero-grid,.rn-section .about-grid,.rn-section .contact-grid{grid-template-columns:minmax(0,1fr);gap:clamp(16px,4vw,32px)}
+  .rn-section .hero-grid > *,.rn-section .about-grid > *,.rn-section .contact-grid > *{grid-column:1;grid-row:auto}
+  .rn-section .nav-inner,.rn-section .footer-inner{flex-wrap:wrap}
+}
 @media(max-width:760px){
   body{background-attachment:scroll}
   .rn-section{padding:clamp(28px,8vw,52px) clamp(16px,5vw,24px)}
@@ -177,8 +190,16 @@ main{width:100%;min-height:100vh}
   .rn-section .hero-image{width:100%!important;height:auto!important;max-height:none;object-fit:contain}
   .rn-section .gallery-image img{object-fit:contain}
   .rn-section .nav-inner{flex-wrap:wrap;gap:12px}
+  .rn-section .nav-inner nav{display:flex;flex-wrap:wrap;flex:1 1 100%;gap:12px}
   .rn-section .button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }
+
+
+
+/* Free-element geometry is repaired from authored coordinates by the runtime.
+   Do not clamp left independently: it destroys negative offsets and relative layers. */
+.rn-section .rn-free-element{min-width:0;overflow-wrap:break-word}
+.rn-section .rn-free-element:is(.rn-free-text,.rn-free-heading,.rn-free-button){max-width:100%}
 
 
 .rn-section [data-rn-hidden="true"]{display:none!important}.rn-section [data-rn-element]:not(.rn-free-element):not(.hero-ring):not(.floating-tag):not(.about-art > span){position:relative}.rn-section .rn-free-element[data-rn-element]{position:absolute}html[data-rn-editor] .rn-section [data-rn-element]{cursor:grab}html[data-rn-editor] .rn-section [data-rn-element]:hover{outline:1px dashed rgba(41,190,255,.7);outline-offset:3px}html[data-rn-editor] .rn-section [data-rn-element].rn-selected-element{outline:2px solid #22baff!important;outline-offset:3px!important;box-shadow:0 0 18px rgba(0,174,255,.25)!important;cursor:grab}
